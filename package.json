@@ -1,0 +1,47 @@
+{
+  "name": "capability-engine",
+  "version": "0.4.2",
+  "description": "Capability Engineering runtime — LLM routes, code validates and executes",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "cap-engine": "./dist/cli/run.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli/run.ts",
+    "demo": "tsx src/cli/demo.ts",
+    "demo:fragile": "tsx src/cli/demo.ts --mode fragile",
+    "demo:engine": "tsx src/cli/demo.ts --mode engine",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-agents",
+    "tool-calling",
+    "zod",
+    "llm"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
